@@ -337,9 +337,9 @@ h1 small{display:block;font-family:'Poppins';font-weight:400;font-size:13px;colo
   <div class="vidrio panel-info" style="margin-top:0">
     <h4>Fechas de habilitación</h4>
     <p style="font-size:13px;color:var(--tinta-suave);margin-bottom:16px;line-height:1.6">
-      Cada evaluación queda disponible a partir del día del mes indicado (y hasta el fin del mes).
-      Usa valores de 1 a 31. Los cambios se guardan en este navegador y aplican a todos los
-      estudiantes que usen esta página en este navegador.</p>
+      Todas las evaluaciones están habilitadas: cada estudiante puede realizarlas en cualquier
+      momento del período, con <b>un solo intento</b> (el administrador tiene intentos ilimitados).
+      El día indicado en cada fila es únicamente referencial.</p>
     <div id="cfg-filas" style="display:grid;gap:12px"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
       <button class="btn btn-grad" id="btn-guardar-config">Guardar cambios</button>
@@ -1129,7 +1129,7 @@ function diaApertura(ex){
 }
 function minutosExamen(ex){ return (ex.minutos && ex.minutos>0) ? ex.minutos : CONFIG.minutos; }
 function totalExamen(ex){ return ex.preguntas.length; }
-function estaDisponible(ex){ return hoy().getDate() >= diaApertura(ex); }
+function estaDisponible(ex){ return true; }
 function nombreMes(){
   return hoy().toLocaleDateString('es-EC',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
 }
